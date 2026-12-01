@@ -5,7 +5,7 @@
   "reference_price": "118.8950",
   "venues": {
     "binance": {
-      "taker_fee_bps": "10",
+      "taker_fee_bps": "2",
       "order_latency_ns": 8000000,
       "report_latency_ns": 7000000,
       "extra_feed_latency_ns": 8000000,
@@ -16,7 +16,7 @@
       "initial_quote": "25000"
     },
     "bybit": {
-      "taker_fee_bps": "10",
+      "taker_fee_bps": "2",
       "order_latency_ns": 8000000,
       "report_latency_ns": 7000000,
       "extra_feed_latency_ns": 8000000,
