@@ -1,6 +1,6 @@
 {
   "mean": -0.0008648618288026158,
-  "exit_cost": 0.252199999999998,
+  "exit_cost": 0.05844400000000511,
   "training_samples": 89020,
   "training_pairs": 52785,
   "training_cutoff_ns": 1790812800100000000,

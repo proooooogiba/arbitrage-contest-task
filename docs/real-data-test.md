@@ -51,7 +51,8 @@ docker build -f Dockerfile.strategy -t spot-contest-strategy:0.1.0 .
 История стаканов представлена срезами раз в 100 мс.
 Задержки отсчитываются от доступности среза.
 
-Параметры модели заданы в `config.json`, одинаковом для Train и закрытого теста.
+Актуальные правила Development заданы в `examples/real-test-config.json`.
+Этот конфиг также входит в обновлённый архив Train.
 В профиле от 14 ноября 2026 года задано `trade_compute_latency_ns=100000`.
 В `judge_result.json` из prediction step доступны `diagnostics.config_sha256`,
 число callbacks, максимальная очередь каждого типа, статусы исполнений и причины

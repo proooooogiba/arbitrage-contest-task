@@ -53,7 +53,8 @@ Later observations are reserved for forecast evaluation and public replay.
 ## Retraining
 
 The training script is maintained in the participant repository. Run the commands
-below from that repository's root with NumPy and PyArrow installed.
+below from that repository's root with NumPy and PyArrow installed. The script
+reads the fee rates from `examples/real-test-config.json` by default.
 [Training script](https://github.com/proooooogiba/arbitrage-contest-task/blob/main/research/fit_spread_models.py)
 
 ```bash

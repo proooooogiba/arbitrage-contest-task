@@ -59,7 +59,7 @@ def prepare_cache(data, cache, include_depth=False):
         np.savez_compressed(cache / (venue + "-bbo.npz"), **combined)
 
 
-def public_samples(cache):
+def public_samples(cache, taker_fees=(0.001, 0.001)):
     venues = {}
     hashes = {}
     for name in ("binance", "bybit"):
@@ -84,7 +84,7 @@ def public_samples(cache):
     second_mid = (second["bid"] + second["ask"]) / 2
     spread = second_mid - first_mid
     cost = (first["ask"] - first["bid"] + second["ask"] - second["bid"]) / 2
-    cost += (first_mid + second_mid) * 0.001
+    cost += first_mid * taker_fees[0] + second_mid * taker_fees[1]
     return timestamps, spread, cost, good, hashes
 
 
@@ -214,10 +214,14 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--kind", choices=("ou", "kalman"), required=True)
     parser.add_argument("--train-hours", type=int, default=48)
+    default_config = Path(__file__).resolve().parents[1] / "examples/real-test-config.json"
+    parser.add_argument("--config", type=Path, default=default_config, help="Evaluation rules for training fees")
     args = parser.parse_args()
     if args.data is not None:
         prepare_cache(args.data, args.cache)
-    timestamps, spread, cost, good, hashes = public_samples(args.cache)
+    venues = json.loads(args.config.read_text())["venues"]
+    taker_fees = tuple(float(venues[name]["taker_fee_bps"]) / 10_000 for name in ("binance", "bybit"))
+    timestamps, spread, cost, good, hashes = public_samples(args.cache, taker_fees)
     ou, kalman = fit_models(timestamps, spread, cost, good, args.train_hours)
     model = stopping_policy(ou) if args.kind == "ou" else kalman
     model["public_cache_sha256"] = hashes

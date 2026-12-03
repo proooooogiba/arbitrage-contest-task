@@ -3,7 +3,7 @@
   "warmup_seconds": 10,
   "cooldown_seconds": 2,
   "max_hold_seconds": 300,
-  "stop_loss": 1.008799999999992,
+  "stop_loss": 0.23377600000002044,
   "profit_margin": 0.005,
   "forecast_seconds": 60,
   "confidence": 1,
